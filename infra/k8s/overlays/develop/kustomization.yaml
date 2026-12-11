@@ -17,16 +17,16 @@ labels:
 images:
   - name: opencortex/api
     newName: ghcr.io/sjwalentik/opencortex/api
-    newTag: develop
+    digest: sha256:837a0475dc99f99cf5d4c38276ef1accd2b4c67338c63d5a99e37a822529472f
   - name: opencortex/portal
     newName: ghcr.io/sjwalentik/opencortex/portal
-    newTag: develop
+    digest: sha256:a2af8d52f56e32b68d95940d72fdb55914fa209c44644b1ca54669cb58226160
   - name: opencortex/mcp
     newName: ghcr.io/sjwalentik/opencortex/mcp
-    newTag: develop
+    digest: sha256:3b88f8f7aba548cff8d6111fe942a0c2515dfd902899e14cf6bd329b2c079be8
   - name: opencortex/workers
     newName: ghcr.io/sjwalentik/opencortex/workers
-    newTag: develop
+    digest: sha256:009221b750674f5436f473c9c1f5ca2c4845d88c74240d8846fb654172d6c087
 
 patches:
   - path: patches/replicas.yaml
