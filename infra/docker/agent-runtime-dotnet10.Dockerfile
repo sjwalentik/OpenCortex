@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0-noble
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405-noble
 
 ENV DEBIAN_FRONTEND=noninteractive
 

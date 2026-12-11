@@ -2,7 +2,7 @@
 # OpenCortex Workers Dockerfile
 # Multi-stage build for optimized production image
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405 AS build
 WORKDIR /src
 
 # Copy solution and project files first for better layer caching
@@ -48,7 +48,7 @@ RUN --mount=type=cache,target=/root/.nuget/packages \
     -p:UseAppHost=false
 
 # Runtime image
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16 AS runtime
 WORKDIR /app
 
 # Create non-root user for security
@@ -58,7 +58,8 @@ RUN groupadd -r opencortex && useradd -r -g opencortex opencortex
 COPY --from=build /app/publish .
 
 # Set ownership
-RUN chown -R opencortex:opencortex /app
+RUN chown -R opencortex:opencortex /app \
+    && chmod -R a+rX /app
 
 # Switch to non-root user
 USER opencortex
