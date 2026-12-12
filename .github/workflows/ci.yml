@@ -4,9 +4,12 @@ on:
   pull_request:
     branches: [master, develop]
 
+permissions:
+  contents: read
+
 jobs:
   build-and-test:
-    runs-on: [self-hosted, linux, x64, opencortex-deploy]
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout
@@ -29,7 +32,7 @@ jobs:
         run: dotnet test -c Release --no-restore --verbosity normal
 
   build-frontend:
-    runs-on: [self-hosted, linux, x64, opencortex-deploy]
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout
