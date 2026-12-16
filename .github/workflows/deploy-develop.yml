@@ -110,8 +110,8 @@ jobs:
 
           kubectl create secret generic opencortex-embeddings \
             --namespace=opencortex-develop \
-            --from-literal=api-key="${{ secrets.EMBEDDINGS_API_KEY }}" \
-            --from-literal=endpoint="${{ vars.EMBEDDINGS_ENDPOINT }}" \
+            --from-literal=api-key="" \
+            --from-literal=endpoint="http://opencortex-ollama.opencortex-develop.svc.cluster.local:11434/v1/embeddings" \
             --dry-run=client -o yaml | kubectl apply -f -
 
       - name: Generate IngressRoute from template
